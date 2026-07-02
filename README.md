@@ -1,6 +1,6 @@
 # uHired Job Search
 
-AI-powered interview prep assistant inspired by [uHired.ai](https://www.uhired.ai/), built with Next.js and the Gemini API.
+AI-powered interview prep assistant inspired by [uHired.ai](https://www.uhired.ai/), built with Next.js and the Claude API.
 
 ## Features
 
@@ -11,8 +11,8 @@ AI-powered interview prep assistant inspired by [uHired.ai](https://www.uhired.a
 
 ## Setup
 
-1. Get a free Gemini API key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
-2. Copy `.env.local.example` to `.env.local` and set `GEMINI_API_KEY`
+1. Get a Claude API key at [platform.claude.com](https://platform.claude.com)
+2. Copy `.env.local.example` to `.env.local` and set `ANTHROPIC_API_KEY`
 3. Install and run:
 
 ```bash
@@ -25,4 +25,4 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Stack
 
 - Next.js (App Router) + TypeScript + Tailwind CSS
-- `@google/genai` with `gemini-2.5-flash`
+- `@anthropic-ai/sdk` with `claude-opus-4-8` (adaptive thinking)

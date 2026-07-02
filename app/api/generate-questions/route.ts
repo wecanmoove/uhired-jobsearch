@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getClient, parseJson, MODEL } from "@/lib/gemini";
+import { generateText, parseJson } from "@/lib/claude";
 
 export interface Question {
   id: number;
@@ -18,7 +18,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const ai = getClient();
     const prompt = `You are an expert interview coach. Based on the job description${
       resume ? " and the candidate's resume" : ""
     } below, generate 8 likely interview questions: a mix of behavioral, technical, and situational. For each, explain briefly why the interviewer would ask it.
@@ -29,11 +28,8 @@ ${resume ? `\nCANDIDATE RESUME:\n${resume}` : ""}
 
 Respond with ONLY a JSON array of objects: [{"id": 1, "type": "behavioral"|"technical"|"situational", "question": "...", "rationale": "..."}]`;
 
-    const res = await ai.models.generateContent({
-      model: MODEL,
-      contents: prompt,
-    });
-    const questions = parseJson<Question[]>(res.text ?? "");
+    const text = await generateText(prompt);
+    const questions = parseJson<Question[]>(text);
     return NextResponse.json({ questions });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";

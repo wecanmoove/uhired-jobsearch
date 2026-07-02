@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getClient, parseJson, MODEL } from "@/lib/gemini";
+import { generateText, parseJson } from "@/lib/claude";
 
 export interface Feedback {
   score: number; // 1-10
@@ -18,7 +18,6 @@ export async function POST(req: Request) {
       );
     }
 
-    const ai = getClient();
     const prompt = `You are an expert interview coach evaluating a candidate's answer in a mock interview.
 
 JOB DESCRIPTION (context):
@@ -33,11 +32,8 @@ ${answer}
 Evaluate the answer. Respond with ONLY a JSON object:
 {"score": <1-10>, "strengths": ["..."], "improvements": ["..."], "suggestedAnswer": "<a concise stronger example answer>"}`;
 
-    const res = await ai.models.generateContent({
-      model: MODEL,
-      contents: prompt,
-    });
-    const feedback = parseJson<Feedback>(res.text ?? "");
+    const text = await generateText(prompt);
+    const feedback = parseJson<Feedback>(text);
     return NextResponse.json({ feedback });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";
